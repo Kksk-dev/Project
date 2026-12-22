@@ -1,0 +1,4 @@
+# 让 clangd 用 MSYS2 MinGW 的 gcc 查询系统头文件（windows.h 等）
+CompileFlags:
+  Compiler: C:/msys64/mingw64/bin/gcc.exe
+  Add: [-std=c11]

@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "运行 EnvMonitor (gcc)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${env:PUBLIC}/EnvMonRun/envmon.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${env:PUBLIC}/EnvMonRun",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "preLaunchTask": "准备调试副本"
+    }
+  ]
+}

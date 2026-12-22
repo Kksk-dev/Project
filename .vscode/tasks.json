@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "windres 资源",
+      "type": "shell",
+      "command": "windres",
+      "args": ["app.rc", "-O", "coff", "-o", "app.res"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "编译 EnvMonitor",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "-std=c11", "-g", "-O0", "-Wall", "-Wextra", "-mwindows",
+        "-o", "envmon.exe",
+        "main.c", "data.c", "csv_import.c", "analysis.c", "app.res",
+        "-lcomctl32", "-lcomdlg32", "-lshell32", "-lole32", "-luxtheme",
+        "-lgdi32", "-luser32", "-lmsimg32", "-ladvapi32"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "windres 资源",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "准备调试副本",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile", "-Command",
+        "New-Item -ItemType Directory -Force -Path \"$env:PUBLIC\\EnvMonRun\" | Out-Null; Copy-Item -Force -LiteralPath \"envmon.exe\" -Destination \"$env:PUBLIC\\EnvMonRun\\envmon.exe\""
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "编译 EnvMonitor",
+      "problemMatcher": []
+    }
+  ]
+}
