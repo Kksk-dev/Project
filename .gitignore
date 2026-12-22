@@ -1,0 +1,7 @@
+# 本地缓存与编辑器配置
+.cache/
+.vscode/
+# 编译产物
+*.exe
+*.res
+compile_commands.json
